@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "superpowers": {
+      "repo": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "LICENSE"
+    },
+    "mattpocock-skills": {
+      "repo": "https://github.com/mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "license": "LICENSE"
+    },
+    "karpathy-guidelines": {
+      "repo": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "license": null
+    }
+  },
+  "items": [
+    { "source": "karpathy-guidelines", "from": "CLAUDE.md", "to": ".claude/rules/karpathy-guidelines.md" },
+    { "source": "superpowers", "from": "skills/verification-before-completion", "to": ".claude/skills/verification-before-completion" },
+    { "source": "superpowers", "from": "skills/writing-plans", "to": ".claude/skills/writing-plans" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/diagnosing-bugs", "to": ".claude/skills/diagnosing-bugs" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/tdd", "to": ".claude/skills/tdd" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/codebase-design", "to": ".claude/skills/codebase-design" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/research", "to": ".claude/skills/research" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/domain-modeling", "to": ".claude/skills/domain-modeling" },
+    { "source": "mattpocock-skills", "from": "skills/engineering/grill-with-docs", "to": ".claude/skills/grill-with-docs" },
+    { "source": "mattpocock-skills", "from": "skills/productivity/grilling", "to": ".claude/skills/grilling" },
+    { "source": "mattpocock-skills", "from": "skills/productivity/handoff", "to": ".claude/skills/handoff" },
+    { "source": "kit", "from": "rules/esp32-firmware.md", "to": ".claude/rules/esp32-firmware.md" },
+    { "source": "kit", "from": "skills/esp32-target-port", "to": ".claude/skills/esp32-target-port" }
+  ],
+  "exclude_dirs": ["agents"]
+}
