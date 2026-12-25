@@ -14,8 +14,16 @@
     }
   },
   "files": {
-    ".claude/rules/esp32-firmware.md": "990516ff62b1c069d0571ae8c435da7a5be6e08a75d2c8a789c43e79b068dd8b",
+    ".claude/rules/esp32-firmware.md": "04ba4864a0e054849cdf677dfbf02577d00d0b89e40140c477959d2750da634b",
     ".claude/rules/karpathy-guidelines.md": "694a2d721e41c385f3db492838c23299826df5ba9809e3b0721aac70021e196a",
+    ".claude/skills/brainstorming/SKILL.md": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3",
+    ".claude/skills/brainstorming/builder-check-prompt.md": "36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e",
+    ".claude/skills/brainstorming/scripts/frame-template.html": "82b828d8cb1551238550355eff264e065482272961457e226598b25f9fb9cf0a",
+    ".claude/skills/brainstorming/scripts/helper.js": "e295414bfd3e8c96fa8b805bdff987d07df32499506bc371b91b67b89b89d7c3",
+    ".claude/skills/brainstorming/scripts/server.cjs": "763abf96510e0b892a1141397b31aa82ef900cf87ed34dde94bc8782baf4a7ca",
+    ".claude/skills/brainstorming/scripts/start-server.sh": "e017fb924d456497e1ebc903dd59e8f06dfaef922b436e5bd02f9c128b7a5048",
+    ".claude/skills/brainstorming/scripts/stop-server.sh": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf",
+    ".claude/skills/brainstorming/visual-companion.md": "508018aaf70a317f74b3c74e6c8f8f32aecf8f05765826fd909a26a1b3cd3cc9",
     ".claude/skills/codebase-design/DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
     ".claude/skills/codebase-design/DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
     ".claude/skills/codebase-design/SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",

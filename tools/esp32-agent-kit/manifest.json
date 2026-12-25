@@ -19,6 +19,7 @@
   "items": [
     { "source": "karpathy-guidelines", "from": "CLAUDE.md", "to": ".claude/rules/karpathy-guidelines.md" },
     { "source": "superpowers", "from": "skills/verification-before-completion", "to": ".claude/skills/verification-before-completion" },
+    { "source": "superpowers", "from": "skills/brainstorming", "to": ".claude/skills/brainstorming" },
     { "source": "superpowers", "from": "skills/writing-plans", "to": ".claude/skills/writing-plans" },
     { "source": "mattpocock-skills", "from": "skills/engineering/diagnosing-bugs", "to": ".claude/skills/diagnosing-bugs" },
     { "source": "mattpocock-skills", "from": "skills/engineering/tdd", "to": ".claude/skills/tdd" },

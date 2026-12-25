@@ -40,6 +40,8 @@ The two rules are always active. Claude picks most skills by itself, and you can
 
 | You want to | Type |
 | --- | --- |
+| Work out what a new feature should do | `/brainstorming` |
+| Build logic test-first, on the PC | `/tdd` |
 | Settle a design or hardware decision before coding | `/grill-with-docs` |
 | Add or swap an ESP32 chip | `/esp32-target-port ESP32-S31-WROOM-1` |
 | Track down a crash or hang | `/diagnosing-bugs` and paste the serial log |
@@ -52,6 +54,7 @@ The two rules are always active. Claude picks most skills by itself, and you can
 | --- | --- | --- |
 | `karpathy-guidelines` (rule) | karpathy | Small, targeted changes and stated assumptions |
 | `verification-before-completion` | superpowers | Stops "it builds" being reported as "it works" |
+| `brainstorming` | superpowers | Agrees what to build before any code. It starts by itself on most new work; a clear, small request goes straight ahead |
 | `writing-plans` | superpowers | Steps with an expected result, adapted here with stops for hardware tests |
 | `diagnosing-bugs` | mattpocock | Reproduce first; includes a script for a person pressing buttons at the board |
 | `tdd` | mattpocock | Tests only at agreed interfaces, so logic is tested on the PC and drivers are not mocked |
@@ -68,7 +71,7 @@ The two rules are always active. Claude picks most skills by itself, and you can
 | --- | --- |
 | superpowers `test-driven-development`, `systematic-debugging` | Overlap with `tdd` and `diagnosing-bugs`. The first also demands a failing test before *all* code, which does not work for register-level code |
 | superpowers `executing-plans`, `subagent-driven-development` | Told to run without stopping, but a hardware test needs a person |
-| superpowers `brainstorming`, `using-superpowers` | Must run before nearly every task; `grill-with-docs` covers it on request |
+| superpowers `using-superpowers` | Makes Claude look for a skill before every reply, which Claude Code already does when one fits |
 | superpowers worktree, branch-finishing and review skills | General git workflow; Claude Code already has `/code-review` |
 | mattpocock ticket and spec flow (`triage`, `to-tickets`, `implement`, ...) | Needs an issue-tracker setup |
 | mattpocock TypeScript, course and writing skills | Not firmware |

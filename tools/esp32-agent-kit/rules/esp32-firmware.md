@@ -49,6 +49,7 @@ expected log line or behaviour, and list the check as pending until they report 
 | Situation | Skill |
 | --- | --- |
 | Adding or switching to another ESP32 chip or module | `esp32-target-port` |
+| New feature or changed behaviour, before writing code | `brainstorming` |
 | Crash, hang, wrong output, or it is slower than before | `diagnosing-bugs` |
 | Multi-step change | `writing-plans` |
 | Logic that can run on a PC (parsers, state machines, maths) | `tdd` |
@@ -59,6 +60,10 @@ expected log line or behaviour, and list the check as pending until they report 
 
 ## Adjustments to the installed skills
 
+- **`brainstorming`:** save the design as `docs/plans/YYYY-MM-DD-<topic>-design.md`, next to the plan. For
+  `superpowers:writing-plans` use `writing-plans`, and for its "test-first" use `tdd`. Pins, power and memory figures
+  need a source here too; list what only the board can answer as a `HARDWARE GATE`. Start its visual companion with
+  `SUPERPOWERS_DISABLE_TELEMETRY=1`, or its page loads a logo from the vendor's website.
 - **`tdd`:** the seam is the hardware abstraction layer. Test logic above it on the host. Register, timing and
   peripheral code is checked on the board instead, so do not write tests that only assert on a mocked driver.
 - **`diagnosing-bugs`:** prefer loops in this order: host test, build, captured serial log, then
