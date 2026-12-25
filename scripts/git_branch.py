@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 
-DEV_ENVIRONMENTS = {'default', 't5s3-pro', 'lilygo-epd47-s3'}
+DEV_ENVIRONMENTS = {'default', 't5s3-pro', 'lilygo-epd47-s3', 'lilygo-epd47-s3-idf6', 'lilygo-epd47-s31'}
 
 
 def warn(msg):

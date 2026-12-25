@@ -92,7 +92,7 @@ class HalGPIO {
   static constexpr uint8_t BTN_PCA = 7;
 
  private:
-#if defined(BOARD_LILYGO_EPD47_S3)
+#if defined(BOARD_LILYGO_EPD47_S3) || defined(BOARD_LILYGO_EPD47_S31)
   static constexpr DeviceType Device = DeviceType::LilyGoEPD47;
 #else
   static constexpr DeviceType Device = DeviceType::T5S3Pro;

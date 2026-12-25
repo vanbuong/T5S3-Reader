@@ -1,6 +1,6 @@
 #include <HalDisplay.h>
 
-#if defined(BOARD_LILYGO_EPD47_S3)
+#if defined(BOARD_LILYGO_EPD47_S3) || defined(BOARD_LILYGO_EPD47_S31)
 
 #include <Board.h>
 #include <Logging.h>
@@ -338,4 +338,4 @@ uint16_t HalDisplay::getDisplayWidthBytes() const { return DISPLAY_WIDTH_BYTES; 
 
 uint32_t HalDisplay::getBufferSize() const { return BUFFER_SIZE; }
 
-#endif  // BOARD_LILYGO_EPD47_S3
+#endif  // BOARD_LILYGO_EPD47_S3 || BOARD_LILYGO_EPD47_S31

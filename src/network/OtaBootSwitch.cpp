@@ -2,7 +2,11 @@
 
 #include <Logging.h>
 #include <esp_rom_crc.h>
+#if __has_include(<spi_flash_mmap.h>)
+#include <spi_flash_mmap.h>  // ESP-IDF 5 and later
+#else
 #include <esp_spi_flash.h>
+#endif
 #include <string.h>
 
 namespace ota_boot {

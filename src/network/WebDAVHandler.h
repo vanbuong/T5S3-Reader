@@ -6,10 +6,18 @@
 class WebDAVHandler : public RequestHandler {
  public:
   // RequestHandler interface
-  bool canHandle(HTTPMethod method, String uri) override;
-  bool canRaw(String uri) override;
-  void raw(WebServer& server, String uri, HTTPRaw& raw) override;
-  bool handle(WebServer& server, HTTPMethod method, String uri) override;
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+  using UriArg = const String&;
+  // The server only calls these overloads now, and the base versions return false instead of forwarding.
+  bool canHandle(WebServer& server, HTTPMethod method, UriArg uri) override { return canHandle(method, uri); }
+  bool canRaw(WebServer& server, UriArg uri) override { return canRaw(uri); }
+#else
+  using UriArg = String;
+#endif
+  bool canHandle(HTTPMethod method, UriArg uri) override;
+  bool canRaw(UriArg uri) override;
+  void raw(WebServer& server, UriArg uri, HTTPRaw& raw) override;
+  bool handle(WebServer& server, HTTPMethod method, UriArg uri) override;
 
  private:
   // PUT streaming state (raw() is called in chunks)

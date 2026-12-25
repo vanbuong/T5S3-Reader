@@ -7,6 +7,9 @@
 #include <SPI.h>
 #include <Wire.h>
 #include <epd_driver.h>
+#if defined(BOARD_LILYGO_EPD47_S31)
+#include <driver/rtc_io.h>
+#endif
 
 namespace BoardEPD47 {
 namespace {
@@ -64,26 +67,42 @@ uint16_t batteryPercentForMv(const uint16_t millivolts) {
 }
 
 uint16_t readBatteryMillivolts() {
-  // GPIO14's divider is supplied by the EPD power domain on this board.
+  // The battery divider is supplied by the EPD power domain on this board.
   epd_poweron();
   delay(10);
+#if !defined(BOARD_LILYGO_EPD47_S31)  // The S31 ADC has a single fixed range.
   analogSetPinAttenuation(EPD47_BATTERY_ADC, ADC_11db);
+#endif
   uint32_t pinMillivolts = 0;
   constexpr uint8_t sampleCount = 8;
   for (uint8_t i = 0; i < sampleCount; ++i) {
-    pinMillivolts += analogReadMilliVolts(EPD47_BATTERY_ADC);
+    // Signed: the S31 ADC is differential and can report slightly below zero.
+    pinMillivolts += max<int32_t>(static_cast<int32_t>(analogReadMilliVolts(EPD47_BATTERY_ADC)), 0);
   }
   pinMillivolts = (pinMillivolts + sampleCount / 2) / sampleCount;
   epd_poweroff_all();
-  return static_cast<uint16_t>(min<uint32_t>(pinMillivolts * 2U, 5000U));
+  const uint32_t batteryMillivolts = pinMillivolts *
+                                     (EPD47_BATTERY_DIVIDER_TOP_KOHM + EPD47_BATTERY_DIVIDER_BOTTOM_KOHM) /
+                                     EPD47_BATTERY_DIVIDER_BOTTOM_KOHM;
+  return static_cast<uint16_t>(min<uint32_t>(batteryMillivolts, 5000U));
 }
 }  // namespace
 
+#if defined(BOARD_LILYGO_EPD47_S31)
+// Not "lilygo-epd47-s31": the update check is a substring search, so S3 devices looking for
+// "...:lilygo-epd47-s3" would accept that image.
+const char* id() { return "epd47-s31"; }
+
+const char* displayName() { return "LilyGo EPD47 ESP32-S31"; }
+
+const char* firmwareMarker() { return "CROSSPOINT_BOARD_ID:epd47-s31"; }
+#else
 const char* id() { return "lilygo-epd47-s3"; }
 
 const char* displayName() { return "LilyGo EPD47 ESP32-S3"; }
 
 const char* firmwareMarker() { return "CROSSPOINT_BOARD_ID:lilygo-epd47-s3"; }
+#endif
 
 const BoardCapabilities& capabilities() { return kCapabilities; }
 
@@ -111,6 +130,11 @@ void initBacklight() {}
 void setBacklightLevel(uint8_t level) { (void)level; }
 
 void prepareSdBus() {
+#if defined(BOARD_LILYGO_EPD47_S31)
+  // MOSI is also the wake pin. Waking leaves that pad held and routed to the LP domain, where SPI cannot drive it.
+  rtc_gpio_hold_dis(static_cast<gpio_num_t>(EPD47_POWER_WAKE));
+  rtc_gpio_deinit(static_cast<gpio_num_t>(EPD47_POWER_WAKE));
+#endif
   pinMode(EPD47_SD_CS, OUTPUT);
   digitalWrite(EPD47_SD_CS, HIGH);
   SPI.begin(EPD47_SD_SCLK, EPD47_SD_MISO, EPD47_SD_MOSI, EPD47_SD_CS);

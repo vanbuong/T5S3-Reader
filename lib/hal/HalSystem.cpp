@@ -7,8 +7,8 @@
 #include "Logging.h"
 #include "esp_debug_helpers.h"
 #include "esp_attr.h"
-#if CONFIG_IDF_TARGET_ESP32C3
-#include "esp_private/esp_cpu_internal.h"
+#if __riscv
+#include "riscv/rvruntime-frames.h"
 #endif
 #include "esp_private/panic_internal.h"
 
@@ -44,7 +44,7 @@ void IRAM_ATTR __wrap_panic_print_backtrace(const void* frame, int core) {
     panicStack[i].sp = 0;
   }
 
-#if CONFIG_IDF_TARGET_ESP32C3
+#if __riscv
   // Copied from components/esp_system/port/arch/riscv/panic_arch.c
   uint32_t sp = (uint32_t)((RvExcFrame*)frame)->sp;
   const int per_line = 8;

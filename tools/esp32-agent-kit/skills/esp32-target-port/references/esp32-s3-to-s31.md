@@ -15,7 +15,7 @@ marked **[datasheet]** there before committing to hardware:
 | GPIO | 0-21, 26-48 | 0-61 except 29 and 41 | `soc_caps.h` |
 | **LP/RTC GPIO** | **0-21** | **0-7 only** | `soc_caps.h`, `rtc_io_channel.h` |
 | **Deep-sleep wake by pin** | EXT0 and EXT1 on GPIO0-21 | **EXT1 on GPIO0-7 only, no EXT0** | `soc_caps.h`, `esp_sleep/sleep_modes.c` |
-| ADC | GPIO1-20 | GPIO42-57 | `adc_channel.h` |
+| ADC | GPIO1-20, up to about 3.1 V | GPIO42-57, one fixed range up to about 2.0 V: check every divider | `adc_channel.h`, `esp32-hal-adc.c` |
 | Boot strapping | GPIO0 low, GPIO46 low or floating | GPIO61 low **and GPIO60 high** | esptool boot-mode docs |
 | USB Serial/JTAG | D- 19, D+ 20 | D- 33, D+ 34 | ESP-IDF JTAG docs |
 | USB OTG | on GPIO19/20 | separate USB_DM/USB_DP pads | KiCad symbol |
@@ -64,6 +64,9 @@ marked **[datasheet]** there before committing to hardware:
   `platformio/espressif32` platform had no S31 support at 9.0.0.
 - `espressif32@6.x` means Arduino 2.0.17 on ESP-IDF 4.4. Coming from there, two major Arduino versions and two major
   ESP-IDF versions change before the chip does.
+- pioarduino sets `lib_archive = no`. Two libraries that bundle the same code (zlib, for example) then fail to link with
+  "multiple definition". Set `lib_archive = yes`.
+- pioarduino compiles C as gnu23, where `bool` is a keyword. Older libraries may need `-std=gnu17`.
 
 ## Code that usually breaks
 
@@ -76,5 +79,9 @@ marked **[datasheet]** there before committing to hardware:
 | `esp_deep_sleep_enable_gpio_wakeup` (removed in 6.0) | on the S31, `esp_sleep_enable_ext1_wakeup_io` |
 | `esp_sleep_get_wakeup_cause` (deprecated) | `esp_sleep_get_wakeup_causes`, which returns a bitmap |
 | `1UL << gpio` | `1ULL << gpio`, since GPIO numbers go up to 61 |
+| `GPIO.out_w1ts = 1 << gpio` (reaches GPIO0-31 only) | `gpio_ll_set_level`, or `gpio_set_level` |
+| A wake pin reused for a peripheral | after an EXT1 wake, `rtc_gpio_hold_dis` and `rtc_gpio_deinit` first: the pad stays held |
+| `#if ESP_IDF_VERSION_MAJOR >= 5` without `#include <esp_idf_version.h>` | include it. The test is silently false otherwise |
+| `RequestHandler` overrides taking `String` (Arduino 2 WebServer) | `const String&`, and override the overloads that take `WebServer&` |
 | Xtensa assembly, `xt_*` / `xthal_*`, S3 `ee.*` SIMD | portable C++, or a RISC-V version |
 | Hand-written backtrace walking | split by `__XTENSA__` / `__riscv` |

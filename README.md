@@ -23,6 +23,9 @@ This repository is not the official CrossPoint project and is not affiliated wit
 | `t5s3-pro` | [LilyGo T5 ePaper S3](https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO) | Existing target |
 | `lilygo-epd47-s3` | [LilyGo EPD47 ESP32-S3](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/tree/esp32s3) | Compiles; physical acceptance testing is pending |
 
+Two more environments, `lilygo-epd47-s3-idf6` and `lilygo-epd47-s31`, are for replacing the EPD47's module with an
+ESP32-S31-WROOM-1. They build but have not been tested on hardware: see [the port notes](./docs/ESP32S31_PORT_NOTES.md).
+
 Both targets use an ESP32-S3, a 960 x 540 panel, a 540 x 960 default portrait
 layout, GT911 touch, and microSD storage. The older ESP32-WROVER EPD47 is not
 supported. EPD47 has no front light or detailed BQ battery telemetry, uses

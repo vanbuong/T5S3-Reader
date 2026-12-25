@@ -2,6 +2,7 @@
 
 #include <Logging.h>
 #include <esp_sleep.h>
+#include <soc/soc_caps.h>
 
 // Global HalGPIO instance
 HalGPIO gpio;
@@ -10,13 +11,16 @@ namespace {
 constexpr uint16_t TOUCH_SWIPE_THRESHOLD = 25;
 constexpr unsigned long TOUCH_RELEASE_GRACE_MS = 300;
 constexpr unsigned long TOUCH_HOME_BUTTON_DEBOUNCE_MS = 40;
-constexpr uint64_t POWER_WAKE_MASK = 1ULL << BoardPins::PowerButton;
+constexpr uint64_t POWER_WAKE_MASK = 1ULL << BoardPins::PowerWake;
 constexpr uint64_t TOUCH_WAKE_MASK = 1ULL << BoardPins::TouchInterrupt;
+
+// Deep-sleep wake works on RTC/LP pads only: GPIO0-21 on the ESP32-S3, GPIO0-7 on the ESP32-S31.
+static_assert(BoardPins::PowerWake < SOC_RTCIO_PIN_COUNT, "PowerWake cannot wake this chip from deep sleep");
 
 uint8_t buttonBit(uint8_t button) { return static_cast<uint8_t>(1U << button); }
 
 void rotatePhysicalTouchToLogical(uint16_t* x, uint16_t* y) {
-#if defined(BOARD_LILYGO_EPD47_S3)
+#if defined(BOARD_LILYGO_EPD47_S3) || defined(BOARD_LILYGO_EPD47_S31)
   const uint16_t physicalX = *x;
   const uint16_t physicalY = *y;
   *x = physicalY < BoardPins::LogicalWidth ? BoardPins::LogicalWidth - 1 - physicalY : 0;
@@ -205,16 +209,15 @@ void HalGPIO::startDeepSleep(bool wakeOnTouch) {
 
   Board::deinitForSleep();
   pinMode(BoardPins::PowerButton, INPUT_PULLUP);
+  pinMode(BoardPins::PowerWake, INPUT_PULLUP);
   pinMode(BoardPins::TouchInterrupt, INPUT_PULLUP);
   const bool enableTouchWake = wakeOnTouch && Board::capabilities().hasTouchWake;
   const uint64_t wakeMask = enableTouchWake ? (POWER_WAKE_MASK | TOUCH_WAKE_MASK) : POWER_WAKE_MASK;
   LOG_DBG("GPIO", "Entering deep sleep, wakeOnTouch=%d", wakeOnTouch ? 1 : 0);
-#if SOC_GPIO_SUPPORT_DEEPSLEEP_WAKEUP
-  esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
-  esp_deep_sleep_enable_gpio_wakeup(wakeMask, ESP_GPIO_WAKEUP_GPIO_LOW);
-#else
-  esp_sleep_enable_ext1_wakeup(wakeMask, ESP_EXT1_WAKEUP_ANY_LOW);
-#endif
+  const esp_err_t wakeResult = esp_sleep_enable_ext1_wakeup(wakeMask, ESP_EXT1_WAKEUP_ANY_LOW);
+  if (wakeResult != ESP_OK) {
+    LOG_ERR("GPIO", "Wake source rejected: %s. Only RESET will wake the board", esp_err_to_name(wakeResult));
+  }
   esp_deep_sleep_start();
 }
 

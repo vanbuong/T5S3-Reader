@@ -141,5 +141,6 @@ static constexpr uint8_t LoraGpsEnable = PCA9535_IO00_LORA_GPS_EN;
 static constexpr uint8_t ExpanderButton = PCA9535_IO12_BUTTON;
 static constexpr uint8_t BootButton = T5S3_BOOT_BTN;
 static constexpr uint8_t PowerButton = T5S3_BOOT_BTN;
+static constexpr uint8_t PowerWake = PowerButton;
 static constexpr uint8_t TouchInterrupt = T5S3_TOUCH_INT;
 }  // namespace BoardT5S3Pins

@@ -4,6 +4,7 @@
 #include <FsHelpers.h>
 #include <HalStorage.h>
 #include <Logging.h>
+#include <WiFiClient.h>
 #include <esp_task_wdt.h>
 
 namespace {
@@ -17,7 +18,7 @@ const char* FIXED_DATE = "Thu, 01 Jan 2024 00:00:00 GMT";
 
 // ── RequestHandler interface ─────────────────────────────────────────────────
 
-bool WebDAVHandler::canHandle(HTTPMethod method, String uri) {
+bool WebDAVHandler::canHandle(HTTPMethod method, UriArg uri) {
   (void)uri;
   switch (method) {
     case HTTP_OPTIONS:
@@ -37,12 +38,12 @@ bool WebDAVHandler::canHandle(HTTPMethod method, String uri) {
   }
 }
 
-bool WebDAVHandler::canRaw(String uri) {
+bool WebDAVHandler::canRaw(UriArg uri) {
   (void)uri;
   return true;
 }
 
-void WebDAVHandler::raw(WebServer& server, String uri, HTTPRaw& raw) {
+void WebDAVHandler::raw(WebServer& server, UriArg uri, HTTPRaw& raw) {
   (void)uri;
   if (server.method() != HTTP_PUT) return;
   if (raw.status == RAW_START) {
@@ -114,7 +115,7 @@ void WebDAVHandler::raw(WebServer& server, String uri, HTTPRaw& raw) {
   }
 }
 
-bool WebDAVHandler::handle(WebServer& server, HTTPMethod method, String uri) {
+bool WebDAVHandler::handle(WebServer& server, HTTPMethod method, UriArg uri) {
   (void)uri;
   switch (method) {
     case HTTP_OPTIONS:

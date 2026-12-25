@@ -52,7 +52,8 @@ checklist again on the new framework.
 - A new build environment, board definition and pin file. The old target keeps building in CI.
 - Keep chip differences in the board or HAL layer. If application code needs an `#if` on the chip, the interface is
   missing a capability flag.
-- Give the new firmware its own name and board ID, so that OTA cannot install it on the wrong hardware.
+- Give the new firmware its own name and board ID, so that OTA cannot install it on the wrong hardware. Read how the
+  *already shipped* firmware compares IDs: with a prefix or substring match, `board-s3` also accepts `board-s31`.
 
 ## 6. Bring-up on hardware
 

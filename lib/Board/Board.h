@@ -1,6 +1,6 @@
 #pragma once
 
-#if defined(BOARD_LILYGO_EPD47_S3)
+#if defined(BOARD_LILYGO_EPD47_S3) || defined(BOARD_LILYGO_EPD47_S31)
 #include <BoardEPD47.h>
 namespace Board = BoardEPD47;
 namespace BoardPins = BoardEPD47Pins;

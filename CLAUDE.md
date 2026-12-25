@@ -1,7 +1,8 @@
 # T5S3 / EPD47 Reader
 
 E-reader firmware (C++20, Arduino, PlatformIO) for two LilyGo 4.7" e-paper boards. Adapted from CrossPoint Reader.
-Support for the ESP32-S31-WROOM-1 is planned but not started: read `docs/ESP32S31_PORT_NOTES.md` before working on it.
+The EPD47 also builds for an ESP32-S31-WROOM-1 fitted in place of its S3 module. It is untested on hardware: read
+`docs/ESP32S31_PORT_NOTES.md` before working on it.
 
 ## Commands
 
@@ -29,6 +30,14 @@ Always name the environment. `pio run` builds `t5s3-pro`, but the environment ca
 
 Both have an ESP32-S3, 16 MB flash and 8 MB octal PSRAM. A shared change must build for both.
 
+Two more EPD47 environments use pioarduino 61.04.00 (Arduino 4.0.0, ESP-IDF 6.1.1) and need PlatformIO Core 6.2.0 or later:
+
+- `lilygo-epd47-s3-idf6`: the same S3 board on the new framework.
+- `lilygo-epd47-s31`: the ESP32-S31 module, `BOARD_LILYGO_EPD47_S31`.
+
+Both patch the LilyGo driver at build time with `scripts/patch_lilygo_epd47.py`. Code shared with the shipping targets
+must keep compiling on both frameworks.
+
 ## Layout
 
 - `src/activities/`: screens, run by `ActivityManager` with one shared render task. See `docs/activity-manager.md`.
@@ -44,7 +53,8 @@ Both have an ESP32-S3, 16 MB flash and 8 MB octal PSRAM. A shared change must bu
 - Never edit generated files: `*.generated.h`, `lib/I18n/I18nKeys.h`, `lib/I18n/I18nStrings.*`, `lib/Epub/Epub/hyphenation/generated/`.
 - No exceptions (`-fno-exceptions`). Log the error and return `false`.
 - Free in `onExit()` whatever `onEnter()` allocated.
-- Every image embeds a `CROSSPOINT_BOARD_ID` marker that OTA and SD updates check. A new board needs its own ID.
+- Every image embeds a `CROSSPOINT_BOARD_ID` marker that OTA and SD updates check. A new board needs its own ID,
+  and no ID may start with another board's ID, because the check is a substring search.
 
 ## Outdated documents
 
